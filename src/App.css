@@ -595,3 +595,280 @@ cat >> ~/projects/customer-kiosk/src/App.css <<'EOF'
   text-align: center;
 }
 EOF
+
+/* ===== Grazia palette: Deep Burgundy dominant. Colors only, fonts unchanged ===== */
+:root {
+  --burgundy: #3B010B;
+  --ink: #0D0D0D;
+  --gold: #C28D39;
+  --espresso: #362822;
+  --champagne: #EFE5D2;
+  color-scheme: dark;
+}
+
+html, body {
+  min-height: 100%;
+  background-color: #3B010B !important;
+  background-image: radial-gradient(ellipse at 50% 0%, #4d0715 0%, #3B010B 45%, #290008 100%) !important;
+  background-attachment: fixed !important;
+  color: #EFE5D2;
+}
+
+#root, main.kiosk, .kiosk, .content, .menu {
+  background: transparent !important;
+  background-image: none !important;
+  color: #EFE5D2 !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root, html, body {
+    background-color: #3B010B !important;
+    color: #EFE5D2 !important;
+  }
+}
+
+.topbar, .footer, .categories, .total {
+  border-color: rgba(239, 229, 210, 0.28) !important;
+}
+
+.brand, .brand-name, .brand-icon { color: #C28D39 !important; border-color: #C28D39 !important; }
+.kiosk-label, .eyebrow, .food-category, .item-count, .footer { color: #C28D39 !important; }
+.welcome h1, .section-heading h2, .order-heading h2 { color: #EFE5D2 !important; }
+.welcome-description, .status-message { color: #EFE5D2 !important; }
+
+.category-button {
+  background: transparent !important;
+  color: #EFE5D2 !important;
+  border: 1px solid rgba(239, 229, 210, 0.45) !important;
+}
+.category-button.active {
+  background: #C28D39 !important;
+  color: #0D0D0D !important;
+  border-color: #C28D39 !important;
+}
+
+.menu-card {
+  background: #362822 !important;
+  border: 3px solid #0D0D0D !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+}
+.food-image { background: transparent !important; }
+.food-details h3 { color: #EFE5D2 !important; }
+.price { color: #C28D39 !important; }
+
+.add-button {
+  background: #C28D39 !important;
+  color: #0D0D0D !important;
+  border: 2px solid #0D0D0D !important;
+}
+.add-button:hover {
+  background: #EFE5D2 !important;
+}
+
+.order {
+  background: #0D0D0D !important;
+  color: #EFE5D2 !important;
+  border: 3px solid #362822 !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+}
+.order-item { border-color: #362822 !important; }
+.empty h3, .cart-item-info h3 { color: #EFE5D2 !important; }
+.empty p, .order-note, .cart-item-info p { color: rgba(239, 229, 210, 0.75) !important; }
+.empty-icon { color: #C28D39 !important; }
+.cart-count { background: #C28D39 !important; color: #0D0D0D !important; }
+.cart-item-right strong { color: #C28D39 !important; }
+
+.quantity-button {
+  background: #362822 !important;
+  color: #EFE5D2 !important;
+  border: 1px solid #362822 !important;
+}
+.quantity-controls span { color: #EFE5D2 !important; }
+.remove-button { color: #EFE5D2 !important; text-decoration: underline; opacity: 0.75; }
+.total, .total span { color: #EFE5D2 !important; }
+.total strong { color: #C28D39 !important; }
+
+.checkout {
+  background: #C28D39 !important;
+  color: #0D0D0D !important;
+  border: 2px solid #C28D39 !important;
+}
+.checkout:hover:not(:disabled) { background: #EFE5D2 !important; border-color: #EFE5D2 !important; }
+.checkout:disabled {
+  background: #362822 !important;
+  color: rgba(239, 229, 210, 0.55) !important;
+  border-color: #362822 !important;
+}
+.order-error { color: #C28D39 !important; font-weight: 700; }
+
+/* ===== Grazia circular food photos (shape only, keeps the original ring and shadow) ===== */
+.food-image {
+  width: min(230px, 80%) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.food-photo {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  display: block !important;
+}
+.food-image span { font-size: 4rem; line-height: 1; }
+
+/* ---- Payment method and discount dialog ---- */
+.pay-card {
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+}
+.pay-heading {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pay-options {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 0.8rem 0 0.4rem;
+}
+.pay-options-wrap {
+  flex-wrap: wrap;
+}
+.pay-option {
+  flex: 1 1 0;
+  min-width: 120px;
+  padding: 0.8rem 0.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold, #c28d39);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pay-option.selected {
+  background: var(--red, #981d19);
+  border-color: var(--gold, #c28d39);
+  color: #fff;
+}
+.pay-option:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.pay-note {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin: 0.4rem 0;
+}
+.pay-summary {
+  margin-top: 1.2rem;
+  text-align: left;
+}
+.pay-summary p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.3rem 0;
+}
+.pay-total {
+  font-weight: 700;
+  border-top: 1px solid var(--gold, #c28d39);
+  padding-top: 0.5rem;
+}
+.pay-actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+.pay-back {
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold, #c28d39);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pay-qr-box {
+  margin-top: 0.8rem;
+}
+.pay-qr {
+  width: 200px;
+  max-width: 70%;
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+/* ---- Payment dialog: black-dominant theme ---- */
+.confirm-card.pay-card {
+  background: #0b0b0b;
+  color: #f3e9dc;
+  border: 1px solid #c8963e;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(200, 150, 62, 0.15);
+}
+.confirm-card.pay-card .eyebrow {
+  color: #c8963e;
+}
+.confirm-card.pay-card h2 {
+  color: #f3e9dc;
+}
+.confirm-card.pay-card .pay-heading {
+  color: #c8963e;
+}
+.confirm-card.pay-card .pay-option {
+  background: #161616;
+  color: #f3e9dc;
+  border: 1.5px solid #3a2e1c;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.confirm-card.pay-card .pay-option:hover:not(:disabled) {
+  border-color: #c8963e;
+}
+.confirm-card.pay-card .pay-option.selected {
+  background: #c8963e;
+  border-color: #c8963e;
+  color: #0b0b0b;
+  font-weight: 700;
+}
+.confirm-card.pay-card .pay-note {
+  color: #b9ab98;
+  opacity: 1;
+}
+.confirm-card.pay-card .pay-summary {
+  background: #121212;
+  border: 1px solid #2a2218;
+  border-radius: 0.9rem;
+  padding: 0.8rem 1rem;
+}
+.confirm-card.pay-card .pay-summary p {
+  color: #f3e9dc;
+}
+.confirm-card.pay-card .pay-total {
+  color: #c8963e;
+  border-top: 1px solid #3a2e1c;
+}
+.confirm-card.pay-card .pay-back {
+  background: transparent;
+  color: #f3e9dc;
+  border: 1.5px solid #c8963e;
+}
+.confirm-card.pay-card .pay-back:hover:not(:disabled) {
+  background: rgba(200, 150, 62, 0.12);
+}
+.confirm-card.pay-card .order-error {
+  color: #ff8a80;
+}

@@ -1,10 +1,13 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
+import CheckoutDialog, { ConfirmationDetails } from './CheckoutDialog';
 import './App.css';
 
-const API_URL = 'http://localhost:8000/api/v1/menu';
-const ERP_URL = 'http://localhost:8080';
-const ORDERS_URL = 'http://localhost:8000/api/v1/orders';
+// Use the address the page was opened from, so other laptops reach the server too.
+const HOST = window.location.hostname;
+const API_URL = `http://${HOST}:8000/api/v1/menu`;
+const ERP_URL = `http://${HOST}:8080`;
+const ORDERS_URL = `http://${HOST}:8000/api/v1/orders`;
 
 const categoryNames = ['All', 'Pizzas', 'Drinks', 'Sides', 'Desserts'];
 
@@ -33,6 +36,7 @@ function App() {
   const [submitting, setSubmitting] = useState(false);
   const [orderError, setOrderError] = useState('');
   const [confirmation, setConfirmation] = useState(null);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -137,7 +141,7 @@ function App() {
     (sum, item) => sum + item.price * item.quantity,
     0
   );
-  const placeOrder = async () => {
+  const placeOrder = async (options = {}) => {
     if (cart.length === 0 || submitting) return;
     setSubmitting(true);
     setOrderError('');
@@ -148,6 +152,8 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           items: cart.map(item => ({ id: item.id, quantity: item.quantity })),
+          payment_method: options.payment_method,
+          discount_type: options.discount_type,
         }),
       });
       const result = await response.json().catch(() => null);
@@ -157,6 +163,7 @@ function App() {
       }
 
       setConfirmation(result.data);
+      setCheckoutOpen(false);
       setCart([]);
     } catch (err) {
       console.error('Order error:', err);
@@ -170,6 +177,15 @@ function App() {
 
   return (
     <main className="kiosk">
+      {checkoutOpen && (
+        <CheckoutDialog
+          cart={cart}
+          submitting={submitting}
+          error={orderError}
+          onCancel={() => setCheckoutOpen(false)}
+          onConfirm={placeOrder}
+        />
+      )}
           {confirmation &&
         createPortal(
           <div
@@ -188,8 +204,8 @@ function App() {
           >
             <div
               style={{
-                background: '#fff',
-                color: '#222',
+                background: '#EFE5D2',
+                color: '#0D0D0D',
                 borderRadius: '16px',
                 padding: '2rem',
                 maxWidth: '420px',
@@ -202,7 +218,7 @@ function App() {
               <p style={{ fontSize: '3.5rem', fontWeight: 700, margin: '0.5rem 0' }}>
                 {confirmation.order_no}
               </p>
-              <p>Total: ₱{Number(confirmation.total).toFixed(2)}</p>
+              <ConfirmationDetails order={confirmation} />
               <p>
                 Please pay at the cashier, then watch the screen for your
                 number.
@@ -388,7 +404,10 @@ function App() {
           <button
             className="checkout"
             disabled={cart.length === 0 || submitting}
-            onClick={placeOrder}
+            onClick={() => {
+              setOrderError('');
+              console.log('checkout clicked'); setCheckoutOpen(true);
+            }}
           >
             {submitting ? 'Placing your order...' : 'Place my order'}{' '}
             <span aria-hidden="true">→</span>
