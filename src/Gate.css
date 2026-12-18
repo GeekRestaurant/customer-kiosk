@@ -1,0 +1,102 @@
+.gate-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--ivory, #f7f0e1);
+  background: radial-gradient(circle at 50% 30%, #7a1612 0%, #2a0a09 75%);
+  overflow-y: auto;
+}
+.gate-brand {
+  font-family: var(--script, cursive);
+  font-size: clamp(4rem, 12vw, 8rem);
+  line-height: 1;
+  margin: 0;
+  color: var(--gold-light, #e3b866);
+}
+.gate-title {
+  font-family: var(--display, serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin: 0;
+}
+.gate-tagline {
+  font-family: var(--display, serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  margin: 0;
+  opacity: 0.9;
+}
+.gate-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  max-width: 760px;
+}
+.gate-btn {
+  min-width: 220px;
+  padding: 1.2rem 2rem;
+  border-radius: 999px;
+  border: 2px solid var(--gold-light, #e3b866);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.gate-btn:hover,
+.gate-btn:focus-visible {
+  background: var(--gold-light, #e3b866);
+  color: #2a0a09;
+}
+.gate-btn small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.gate-primary {
+  background: var(--gold-light, #e3b866);
+  color: #2a0a09;
+  font-weight: 700;
+  font-size: 1.6rem;
+  padding: 1.4rem 3rem;
+}
+.gate-link {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.gate-bar {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.4rem 0.5rem 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgba(42, 10, 9, 0.92);
+  color: #f7f0e1;
+  border: 1px solid #e3b866;
+  font-size: 0.9rem;
+}
+.gate-bar button {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #e3b866;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
