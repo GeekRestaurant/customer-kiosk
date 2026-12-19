@@ -14,14 +14,14 @@ const categoryNames = ['All', 'Pizzas', 'Drinks', 'Sides', 'Desserts'];
 // What customers see on the category buttons (the ERPNext names stay the same)
 const categoryLabels = {
   All: 'All',
-  Pizzas: 'Pizzas',
+  Pizzas: 'Mains',
   Drinks: 'Drinks',
-  Sides: 'Sides',
+  Sides: 'Starters',
   Desserts: 'Sweet Endings',
 };
 
 const foodEmojis = {
-  Pizzas: '🍕',
+  Pizzas: '🍽️',
   Drinks: '🥤',
   Sides: '🍟',
   Desserts: '🍨',
